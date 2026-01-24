@@ -78,6 +78,8 @@ let parse = function(url){
     const list = noParams.split("/");
     out.path = list.slice(1);
     out.host = list.slice(0, 1)[0];
+    out.port = out.host.split(":")[1] || null;
+    out.domain = out.host.split(":")[0] || null;
 
     out.params = {};
     for (let pair of parent.split("&")) {
