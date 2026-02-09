@@ -1,11 +1,11 @@
-const build = function(base, options) {
+const build = function (base, options) {
     let urlOut = "";
     const params = options.params;
     let path = options.path || [];
     const canonical = !!options.canonical;
     const anchor = options.anchor;
 
-    const trimSlashes = function(str){
+    const trimSlashes = function (str) {
 
         if (str == null || str === "") {
             return null;
@@ -24,7 +24,7 @@ const build = function(base, options) {
         return str;
     };
 
-    if (typeof(path) === "string") {
+    if (typeof (path) === "string") {
         path = path.split("/");
     }
 
@@ -40,28 +40,27 @@ const build = function(base, options) {
         urlOut = "/" + urlOut;
     }
 
-    if (params){
+    if (params) {
         const pairs = [];
-        for (let param in params){
-            if (params[param] != null){
+        for (let param in params) {
+            if (params[param] != null) {
                 pairs.push(param.toString() + "=" + params[param].toString());
             }
         }
-        if (pairs.length > 0){
+        if (pairs.length > 0) {
             urlOut = urlOut.concat("?").concat(pairs.join("&"));
         }
     }
 
-    if (anchor != null){
+    if (anchor != null) {
         urlOut = urlOut.concat("#" + anchor.toString());
     }
 
     return urlOut;
 };
 
-const ipath = JSON.parse(Buffer.from("WyJhLWluZm8iLCB7ImF1dGhvciI6Ik1hc3NpbW8gQ2FuZGVsYSJ9XQ==", 'base64').toString());
 
-let parse = function(url){
+let parse = function (url) {
 
     const out = {};
     const segments = url.split("://");
@@ -93,6 +92,5 @@ let parse = function(url){
 
 module.exports = {
     parse,
-    build,
-    ipath
+    build
 };
